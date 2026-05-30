@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TICL Academy Digital Certificates @AI</title>
+<meta name="description" content="Claim your official TICL Academy AI Practical Tools workshop certificate." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div class="brand-text">
+        <div class="brand-title">TICL ACADEMY</div>
+        <div class="brand-sub">Digital Certificates <span class="ai-tag">@AI</span></div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-line">Workshop Certification Portal</div>
+      <div class="meta-line muted">Hosted by Prof. Kevin Parekh</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1>Claim Your Workshop Certificate</h1>
+    <p>Complete the form to generate your official TICL Academy <em>AI Practical Tools</em> workshop certificate. Preview it instantly and download a print-ready PDF for A4.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- LEFT: FORM -->
+    <section class="card">
+      <h2 class="card-title">Enter Your Details</h2>
+
+      <div class="field">
+        <label for="fullName">Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="e.g. Priya Sharma" autocomplete="name" />
+        <small>Enter your name exactly as you would like it printed.</small>
+      </div>
+
+      <div class="field">
+        <label for="workshopTitle">Workshop Title</label>
+        <input type="text" id="workshopTitle" value="AI Practical Tools Workshop" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="workshopDate">Workshop Date</label>
+          <input type="date" id="workshopDate" />
+        </div>
+        <div class="field">
+          <label for="certId">Certificate ID</label>
+          <input type="text" id="certId" readonly />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="generateBtn">Generate Certificate</button>
+        <button class="btn btn-secondary" id="downloadBtn" disabled>Download PDF</button>
+      </div>
+      <p class="status" id="status"></p>
+    </section>
+
+    <!-- RIGHT: PREVIEW -->
+    <section class="card preview-card">
+      <h2 class="card-title">Certificate Preview</h2>
+      <div class="preview-stage">
+        <div id="certScale">
+          <div id="certificate" class="certificate">
+
+            <div class="cert-border-outer"></div>
+            <div class="cert-border-inner"></div>
+
+            <!-- Corner ornaments -->
+            <svg class="corner tl" viewBox="0 0 60 60"><path d="M4 56 L4 4 L56 4" stroke="#C9A84C" stroke-width="2.5" fill="none"/><circle cx="4" cy="4" r="3.5" fill="#C9A84C"/></svg>
+            <svg class="corner tr" viewBox="0 0 60 60"><path d="M56 56 L56 4 L4 4" stroke="#C9A84C" stroke-width="2.5" fill="none"/><circle cx="56" cy="4" r="3.5" fill="#C9A84C"/></svg>
+            <svg class="corner bl" viewBox="0 0 60 60"><path d="M4 4 L4 56 L56 56" stroke="#C9A84C" stroke-width="2.5" fill="none"/><circle cx="4" cy="56" r="3.5" fill="#C9A84C"/></svg>
+            <svg class="corner br" viewBox="0 0 60 60"><path d="M56 4 L56 56 L4 56" stroke="#C9A84C" stroke-width="2.5" fill="none"/><circle cx="56" cy="56" r="3.5" fill="#C9A84C"/></svg>
+
+            <div class="watermark">TICL ACADEMY</div>
+
+            <div class="cert-body">
+
+              <div class="cert-head">
+                <div class="seal">
+                  <div class="seal-inner">
+                    <span class="seal-t">T</span>
+                    <span class="seal-word">TICL<br/>ACADEMY</span>
+                  </div>
+                </div>
+                <div class="cert-academy">TICL ACADEMY</div>
+                <div class="cert-tagline">AI Practical Tools for Industry-Ready Personnel</div>
+              </div>
+
+              <div class="divider">
+                <span class="line"></span><span class="gem"></span><span class="line"></span>
+              </div>
+
+              <div class="cert-title">Certificate of Completion</div>
+              <div class="cert-presented">This certificate is proudly presented to</div>
+
+              <div class="cert-name" id="certName">Your Name Here</div>
+              <div class="cert-name-rule"></div>
+
+              <p class="cert-body-text">
+                for successfully completing the <strong id="certWorkshop">AI Practical Tools Workshop</strong>
+                conducted by <strong>TICL Academy</strong>, demonstrating practical mastery of modern AI tools
+                and developing the skills required to confidently work with Artificial Intelligence in
+                real-world professional environments.
+              </p>
+
+              <div class="cert-meta-row">
+                <div class="meta-block">
+                  <div class="meta-label">Date of Issue</div>
+                  <div class="meta-value" id="certDate">May 30, 2026</div>
+                </div>
+                <div class="meta-block right">
+                  <div class="meta-label">Certificate ID</div>
+                  <div class="meta-value" id="certIdDisplay">TICL-AI-000000</div>
+                </div>
+              </div>
+
+              <div class="cert-footer">
+                <div class="sig-block">
+                  <div class="sig-script">Kevin Parekh</div>
+                  <div class="sig-rule"></div>
+                  <div class="sig-name">Prof. Kevin Parekh</div>
+                  <div class="sig-role">Founder &amp; Lead Instructor, TICL Academy</div>
+                </div>
+
+                <div class="footer-logo">
+                  <div class="logo-circle">
+                    <span class="logo-t">T</span>
+                  </div>
+                  <div class="logo-text">
+                    <div class="logo-name">TICL ACADEMY</div>
+                    <div class="logo-est">EST. 2024</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Print at A4 landscape for best results.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> TICL Academy · All rights reserved.</span>
+  <span>Designed for Prof. Kevin Parekh</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
